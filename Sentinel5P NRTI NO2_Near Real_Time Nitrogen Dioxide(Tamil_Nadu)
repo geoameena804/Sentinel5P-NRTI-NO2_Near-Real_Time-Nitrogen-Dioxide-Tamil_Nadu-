@@ -1,0 +1,23 @@
+Sentinel5P NRTI NO2_Near Real_Time Nitrogen Dioxide(Tamil_Nadu)
+
+
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var tamilnadu = ee.FeatureCollection("projects/ee-ameenarazi0919/assets/TAMILNADU_STATE_BDY");
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
+
+var collection = ee.ImageCollection('COPERNICUS/S5P/NRTI/L3_NO2')
+  .select('NO2_column_number_density')
+  .filterDate('2019-06-01', '2019-06-06');
+
+var band_viz = {
+  min: 0,
+  max: 0.0002,
+  palette: ['black', 'blue', 'purple', 'cyan', 'green', 'yellow', 'red']
+};
+
+// Map.setCenter(78.9629,20.5937, 4);
+// Map.addLayer(collection.mean().clip(india), band_viz, 'S5P N02');
+
+Map.setCenter(78.6569,11.1271,4);
+Map.addLayer(collection.mean().clip(tamilnadu), band_viz, 'S5P N02');
+
